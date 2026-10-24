@@ -20,7 +20,7 @@ export function Home () {
             <div className="image-text">Leader in maritime services and trainings in Albania</div>
         </Row>
         <Row justify='center' style={{fontSize:'16px', backgroundColor:'#003B6F', color:'#fff', textAlign: 'center', width: '100%', marginBottom:'20px', paddingTop:'20px', paddingBottom:'20px', fontWeight:'bold' }}>
-        Providing full agency, husbandry and protective agency services in all ALBANIAN ports means your can always have an ALBMARINE ships agent taking care of your interests
+        Providing full agency, husbandry and protective agency services in all Albanian ports means your can always have an ALBMARINE ships agent taking care of your interests
         </Row>
         <Row justify='center' style={{fontSize:'30px' , backgroundColor:'#fff',color:'#003B6F', width: '100%', marginTop: '20px', marginBottom:'20px', paddingTop:'20px', paddingBottom:'20px', fontWeight:'bold' }}>
         Our Services
