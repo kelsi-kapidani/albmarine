@@ -44,6 +44,8 @@ export function NavBar() {
     const mobile = screens.lg === undefined ? typeof window !== 'undefined' && !window.matchMedia('(min-width: 992px)').matches : !screens.lg;
     const inPortal = useMatch('/portal/*') !== null;
     const isLoginPage = useMatch('/portal/login') !== null;
+    const isSignupPage = useMatch('/portal/signup') !== null;
+    const isAuthPage = isSignupPage || isLoginPage;
     const session = useGetCurrentUserQuery();
     const user = session.isError ? undefined : session.data?.user;
     const portalTarget = user ? '/portal' : '/portal/login';
@@ -110,16 +112,16 @@ export function NavBar() {
                     </Link>
                     <Link className="albmarine-brand-title" to="/" onClick={closeAndScroll}>ALBMARINE SHIPPING</Link>
                     <div className="albmarine-account">
-                        {(isLoginPage || (inPortal && user)) && (
+                        {(isAuthPage || (inPortal && user)) && (
                             <Link className="albmarine-nav-action albmarine-icon-link" to="/" aria-label="Home" title="Home" onClick={closeAndScroll}>
                                 <House size={21} aria-hidden="true" />
                             </Link>
                         )}
                         {user ? <>
-                            {!isLoginPage && <Link to="/portal" className="albmarine-account-profile" onClick={closeAndScroll}><ProfileLabel name={name} /></Link>}
+                            {!isAuthPage && <Link to="/portal" className="albmarine-account-profile" onClick={closeAndScroll}><ProfileLabel name={name} /></Link>}
                             <Button className="albmarine-nav-action" type="text" title="Log out" aria-label="Log out"
                                 icon={<LogOut size={21} aria-hidden="true" />} onClick={askToLogOut} />
-                        </> : !isLoginPage && (
+                        </> : !isAuthPage && (
                             <Link className="albmarine-nav-action albmarine-icon-link" to="/portal/login" title="Log in" aria-label="Log in"
                                 onClick={closeAndScroll}><UserRound size={23} aria-hidden="true" /></Link>
                         )}

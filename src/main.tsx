@@ -25,6 +25,7 @@ import {AvailableTests} from "./portal_pages/student/AvailableTests.tsx";
 import {TakeTest} from "./portal_pages/student/TakeTest.tsx";
 import {StudentCertificates, StudentResults} from "./portal_pages/student/StudentRecords.tsx";
 import {ReviewResult} from "./portal_pages/student/ReviewResult.tsx";
+import {SignUp} from "./pages/SignUp.tsx";
 
 const router = createBrowserRouter(
     [
@@ -41,7 +42,7 @@ const router = createBrowserRouter(
             children: [
               { index: true, element: <Profile /> },
               { path: 'login', element: <LogIn /> },
-
+              { path: 'signup', element: <SignUp /> },
               { path: 'tests', element: <AvailableTests /> },
               { path: 'tests/:id', element: <TakeTest /> },
               { path: 'results', element: <StudentResults /> },

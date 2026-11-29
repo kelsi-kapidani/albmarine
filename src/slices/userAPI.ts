@@ -14,7 +14,7 @@ export type UserResponse = {
 };
 
 type UserBasics = Pick<UserResponse, 'firstName' | 'lastName' | 'phoneNumber'>;
-type NewUser = UserBasics & { email: string; password: string };
+export type NewUser = UserBasics & { email: string; password: string };
 
 type ListResponse = {
     users: (UserResponse & { deletedAt: string | null })[];
@@ -65,7 +65,5 @@ export const userAPI = api.enhanceEndpoints({ addTagTypes: ['User'] }).injectEnd
     }),
 });
 
-export const {
-    useListUsersQuery, useListUsersCardsInfiniteQuery, useGetUserQuery, useCreateAdminUserMutation,
-    usePatchUserBasicsMutation, useDeleteUsersMutation,
-} = userAPI;
+export const { useListUsersQuery, useListUsersCardsInfiniteQuery, useGetUserQuery, useCreateAdminUserMutation,usePatchUserBasicsMutation, useDeleteUsersMutation,
+                } = userAPI;

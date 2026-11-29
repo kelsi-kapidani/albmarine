@@ -13,8 +13,10 @@ function App() {
   const signedOut = !!error && 'status' in error && error.status === 401;
 
   const isPortal = useMatch('/portal/*') !== null;
-  const isPortalLogin = useMatch('/portal/login') !== null;
-  const requiresLogin = isPortal && !isPortalLogin;
+  const isLogin = useMatch('/portal/login') !== null;
+  const isSignUp = useMatch('/portal/signup') !== null;
+  const isPortalAuth = isLogin || isSignUp;
+  const requiresLogin = isPortal && !isPortalAuth;
 
     let content = location.pathname === '/' ? <Home /> : <Outlet />;
 
