@@ -1,0 +1,736 @@
+:root {
+    --albmarine-pending-ink: #84510b;
+    --albmarine-pending-surface: #fff3d1;
+    --albmarine-pending-border: #f0d28a;
+}
+
+/* Hide scrollbar chrome without taking away wheel, touch, or keyboard scrolling. */
+.ant-modal-wrap,
+.portal-scroll-surface,
+.portal-nav-drawer .ant-drawer-body {
+    scrollbar-width: none;
+}
+
+.ant-modal-wrap::-webkit-scrollbar,
+.portal-scroll-surface::-webkit-scrollbar,
+.portal-nav-drawer .ant-drawer-body::-webkit-scrollbar {
+    display: none;
+}
+
+.portal-scroll-surface:focus-visible {
+    outline: 2px solid var(--albmarine-blue);
+    outline-offset: 2px;
+    border-radius: 5px;
+}
+
+.portal-dialog .ant-modal-header,
+.portal-dialog .ant-modal-footer,
+.portal-confirmation .ant-modal-body {
+    text-align: center;
+}
+
+.portal-confirmation .ant-modal-header {
+    padding-inline: 28px;
+}
+
+.portal-confirmation .ant-modal-body ul {
+    list-style-position: inside;
+    padding-inline: 0;
+}
+
+.portal-facts-card .ant-card-head-wrapper {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+}
+
+.portal-facts-card .ant-card-extra {
+    margin-inline-start: auto;
+}
+
+.albmarine-navbar {
+    --albmarine-nav-link-size: clamp(14px, 1.18vw, 16px);
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    flex: 0 0 auto;
+    width: 100%;
+    background: var(--albmarine-blue);
+    color: #fff;
+}
+
+.ant-row:has(> .albmarine-navbar[data-portal='true']) {
+    row-gap: 14px !important;
+}
+
+.albmarine-brand-row {
+    box-sizing: border-box;
+    max-width: 1500px;
+    min-height: 60px;
+    margin-inline: auto;
+    padding: 5px clamp(12px, 3vw, 36px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+}
+
+.albmarine-brand-mark {
+    display: inline-flex;
+    justify-self: start;
+    padding: 6px 0;
+}
+
+.albmarine-brand-mark img {
+    display: block;
+    width: 84px;
+    height: auto;
+}
+
+.albmarine-brand-title {
+    text-align: center;
+    font-size: clamp(16px, 2.1vw, 23px);
+    line-height: 1.2;
+    font-weight: 720;
+    color: #fff;
+    padding: 5px 8px;
+    border-radius: 5px;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.albmarine-navbar .albmarine-brand-title:is(:hover, :active, :visited) {
+    color: #fff;
+    background: transparent;
+    text-decoration: none;
+}
+
+.albmarine-account,
+.albmarine-profile-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.albmarine-account {
+    justify-content: flex-end;
+}
+
+.albmarine-account-profile,
+.albmarine-drawer-profile {
+    color: #fff;
+    text-decoration: none;
+    min-width: 0;
+    border-radius: 5px;
+    padding: 4px;
+}
+
+.albmarine-profile-label > span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 650;
+}
+
+.albmarine-portal-subtitle {
+    text-align: center;
+    margin: 0;
+    padding: 1px 12px 10px;
+    font-size: clamp(15px, 1.7vw, 18px);
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.albmarine-public-nav {
+    width: 100%;
+    max-width: 1300px;
+    box-sizing: border-box;
+    margin-inline: auto;
+    padding: 0 clamp(12px, 2vw, 24px) 9px;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px clamp(4px, 0.85vw, 12px);
+}
+
+.albmarine-nav-slot {
+    position: relative;
+    min-width: 0;
+}
+
+.albmarine-public-nav :is(.albmarine-nav-link, .albmarine-nav-link.ant-dropdown-trigger) {
+    display: flex;
+    width: auto !important;
+    min-height: 37px;
+    height: 100%;
+    padding: 7px clamp(9px, 1.3vw, 17px) !important;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: var(--albmarine-nav-link-size);
+    font-weight: 620;
+    line-height: 1.2;
+}
+
+.albmarine-public-nav .albmarine-nav-link svg {
+    flex-shrink: 0;
+}
+
+.albmarine-public-nav button.albmarine-nav-link,
+.albmarine-drawer-links button.albmarine-drawer-disclosure {
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.albmarine-nav-popup.ant-dropdown .ant-dropdown-menu {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 100% !important;
+    padding: 4px !important;
+    border-radius: 5px !important;
+    background: var(--albmarine-blue) !important;
+    box-shadow: 0 6px 18px rgb(9 28 46 / 26%) !important;
+    border: 1px solid rgb(255 255 255 / 25%);
+    position: relative !important;
+    margin: 0 !important;
+}
+
+.albmarine-nav-popup.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 37px;
+    padding: 8px 7px;
+    border-radius: 5px !important;
+    font-size: max(15px, var(--albmarine-nav-link-size));
+    font-weight: 600;
+    line-height: 1.25;
+    color: #fff !important;
+    white-space: normal;
+}
+
+.albmarine-nav-popup.ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item:is(:hover, :active, :focus-visible) {
+    color: var(--albmarine-blue) !important;
+    background: #fff !important;
+    border-radius: 5px !important;
+}
+
+.albmarine-nav-popup.ant-dropdown .ant-dropdown-menu a {
+    color: inherit;
+}
+
+.albmarine-navbar .albmarine-nav-action,
+.portal-nav-drawer .albmarine-nav-action {
+    color: #fff;
+    background: transparent;
+    border-radius: 5px;
+}
+
+.albmarine-navbar .albmarine-menu-toggle {
+    display: none;
+}
+
+.albmarine-icon-link {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    text-decoration: none;
+}
+
+.albmarine-navbar :is(.albmarine-nav-link, .albmarine-account-profile, .albmarine-nav-action:not(:disabled)):active,
+.portal-nav-drawer :is(.albmarine-drawer-links a, .albmarine-drawer-disclosure, .albmarine-drawer-profile, .albmarine-nav-action:not(:disabled), .ant-drawer-close):active {
+    color: var(--albmarine-blue);
+    background: #fff;
+}
+
+.portal-nav-drawer .ant-drawer-close {
+    display: inline-grid;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    place-items: center;
+    color: #fff;
+    border-radius: 5px;
+}
+
+@media (hover: hover) {
+    .albmarine-navbar :is(.albmarine-nav-link, .albmarine-account-profile, .albmarine-nav-action:not(:disabled)):hover,
+    .portal-nav-drawer :is(.albmarine-drawer-links a, .albmarine-drawer-disclosure, .albmarine-drawer-profile, .albmarine-nav-action:not(:disabled), .ant-drawer-close):hover {
+        color: var(--albmarine-blue);
+        background: #fff;
+    }
+}
+
+:is(.albmarine-navbar, .portal-nav-drawer) .albmarine-nav-action:focus-visible,
+.albmarine-navbar :is(a, button.albmarine-nav-link):focus-visible,
+.portal-nav-drawer :is(a, .albmarine-drawer-disclosure, .ant-drawer-close):focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.albmarine-drawer-account {
+    margin-bottom: 10px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid rgb(255 255 255 / 25%);
+}
+
+.albmarine-drawer-profile {
+    display: block;
+    padding: 8px 6px;
+}
+
+.albmarine-drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-bottom: 12px;
+}
+
+.albmarine-drawer-links :is(a, .albmarine-drawer-disclosure),
+.portal-nav-drawer .albmarine-drawer-auth {
+    min-height: 43px;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 5px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    text-align: start;
+}
+
+.albmarine-drawer-sublinks {
+    padding-inline-start: 16px;
+}
+
+.portal-nav-drawer .albmarine-drawer-auth {
+    width: 100%;
+    min-height: 45px;
+    flex-shrink: 0;
+    margin-top: auto;
+    justify-content: flex-start;
+    border-top: 1px solid rgb(255 255 255 / 25%);
+}
+
+.portal-collection-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.portal-collection-heading {
+    min-width: 0;
+    flex: 1 1 18rem;
+    overflow-wrap: anywhere;
+}
+
+.portal-collection-links {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.portal-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: var(--albmarine-blue);
+    font-size: 0.9375rem;
+    font-weight: 650;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+.portal-back-link:hover {
+    color: var(--albmarine-blue);
+    text-decoration: underline;
+}
+
+.portal-back-link svg {
+    flex-shrink: 0;
+}
+
+.portal-collection-back {
+    margin-bottom: 8px;
+}
+
+.portal-page-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-block: 10px 12px;
+}
+
+.portal-page-title-row h1 {
+    flex: 1 1 12rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.portal-page-title-extra {
+    margin-inline-start: auto;
+}
+
+.portal-test-timer {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
+    padding: 3px 0 3px 10px;
+    color: var(--albmarine-blue);
+    white-space: nowrap;
+}
+
+.portal-test-timer strong {
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+.portal-test-timer[data-urgent='true'] {
+    color: #a1242d;
+}
+
+.portal-fluid-table {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.portal-fluid-table table {
+    width: 100%;
+}
+
+.portal-fluid-table .ant-table-cell {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.portal-fluid-table .ant-table-thead > tr > th.ant-table-cell,
+.portal-fluid-table .ant-table-tbody > tr > td.ant-table-cell {
+    padding-inline: clamp(4px, 0.9vw, 12px);
+}
+
+.portal-fluid-table .ant-table-column-title,
+.portal-fluid-table .ant-table-column-sorters {
+    min-width: 0;
+}
+
+.portal-fluid-table .ant-table-cell .ant-btn {
+    max-width: 100%;
+    white-space: normal;
+    min-height: 24px;
+    height: auto;
+}
+
+.portal-fluid-table .ant-table-cell .ant-btn > span {
+    min-width: 0;
+}
+
+.portal-fluid-table .ant-table-pagination {
+    flex-wrap: wrap;
+}
+
+.portal-shortcut {
+    box-sizing: border-box;
+    border: 1px solid var(--albmarine-blue);
+}
+
+.portal-shortcut:is(:hover, :active, :focus-visible),
+:is(.portal-page, .portal-collection, .portal-profile, .portal-dialog) .ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):is(:hover, :active, :focus-visible) {
+    color: var(--albmarine-blue) !important;
+    background: #fff !important;
+    border-color: var(--albmarine-blue) !important;
+}
+
+.portal-editor-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    align-items: start;
+}
+
+.portal-editor-form .portal-editor-wide {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.portal-editor-form > .ant-form-item {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.portal-editor-form .ant-select,
+.portal-editor-form .ant-input-number,
+.portal-editor-form input[type='file'] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.portal-toolbar,
+.portal-toolbar-controls,
+.portal-toolbar-sort {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.portal-toolbar {
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.portal-toolbar-sort > label {
+    flex-shrink: 0;
+}
+
+.portal-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 216px), 216px));
+    align-items: end;
+    gap: 10px 12px;
+}
+
+.portal-filter-field {
+    min-width: 0;
+}
+
+.portal-filter-field > label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.portal-filter-date .ant-picker-input {
+    min-width: 0;
+}
+
+.portal-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr));
+    align-items: stretch;
+    gap: 14px;
+}
+
+.portal-selected-questions {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.portal-selected-questions > li {
+    min-width: 0;
+}
+
+.portal-question-order.portal-question-order {
+    padding-inline: 4px !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.portal-card-title,
+.portal-card-description {
+    min-width: 0;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+}
+
+.portal-card-title {
+    min-height: 2.6em;
+    font-size: 1.17em;
+}
+
+.portal-selected-number {
+    flex-shrink: 0;
+    padding-top: 3px;
+    color: var(--albmarine-blue);
+    font-variant-numeric: tabular-nums;
+}
+
+.portal-card-details {
+    display: grid;
+    grid-template-columns: minmax(min(90px, 40%), 1fr) minmax(0, 2fr);
+    gap: 6px 12px;
+    margin: 0 0 12px;
+}
+
+.portal-card-details > div {
+    display: contents;
+}
+
+.portal-card-details dt {
+    color: #4e6074;
+}
+
+.portal-card-details dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.portal-card-description {
+    min-height: 2.6em;
+    color: #4e6074;
+}
+
+.portal-card-actions {
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.portal-answer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
+}
+
+.portal-wizard-steps.ant-steps {
+    width: min(100%, 520px);
+    align-self: center;
+}
+
+@media (max-width: 991px) {
+    .albmarine-brand-row {
+        grid-template-columns: minmax(46px, 1fr) auto minmax(46px, 1fr);
+        min-height: 56px;
+    }
+
+    .albmarine-brand-mark img {
+        width: 50px;
+    }
+
+    .albmarine-public-nav,
+    .albmarine-account {
+        display: none;
+    }
+
+    .albmarine-navbar .albmarine-menu-toggle {
+        display: inline-flex;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 767px) {
+    .portal-wizard-selected.ant-card {
+        border-width: 0;
+        background: transparent;
+    }
+
+    .portal-wizard-selected.ant-card > .ant-card-head {
+        min-height: 0;
+        margin-bottom: 10px;
+        padding: 0;
+        border-bottom: 0;
+    }
+
+    .portal-wizard-selected.ant-card > .ant-card-body {
+        padding: 0;
+    }
+
+    .portal-collection-head {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .portal-collection-heading {
+        flex: 0 1 auto;
+    }
+
+    .portal-collection-links {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px 18px;
+    }
+
+    .portal-toolbar {
+        flex-direction: column;
+        justify-content: center;
+        gap: 9px;
+    }
+
+    .portal-toolbar-controls,
+    .portal-toolbar-sort {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .portal-toolbar-sort {
+        padding-top: 1px;
+    }
+
+    .portal-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portal-filter-date {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 590px) {
+    .portal-date-range-popup .ant-picker-panels {
+        flex-direction: column;
+        max-height: min(60dvh, 550px);
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 575px) {
+    .portal-editor-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 360px) {
+    .portal-answer-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portal-wizard-steps.ant-steps .ant-steps-item-title {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 330px) {
+    .portal-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

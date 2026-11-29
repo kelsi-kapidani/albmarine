@@ -59,10 +59,9 @@ body {
   position: absolute;
   top: 20%;
   left: 8%;
-  transform: translate(-20%, -20%);
-  //transform: translateY(-20%);
+  transform: translateY(-20%);
   color: white;
-  font-size: 2rem;
+  font-size: clamp(1.05rem, 3vw, 2rem);
   font-weight: bold;
   text-align: center;
   padding: 0 20px;
@@ -79,4 +78,248 @@ body {
   width: 100%;
   max-height: 500px;
   overflow: hidden;
+  margin-top: -120px;
+}
+:root {
+    --albmarine-blue: #003b6f;
+}
+
+.albmarine-public-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 36px);
+}
+
+.albmarine-public-heading {
+  margin: 0 0 clamp(14px, 2vw, 20px);
+  color: var(--albmarine-blue);
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.albmarine-home-intro {
+  padding-block: 20px;
+  margin-bottom: 20px;
+  background: var(--albmarine-blue);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.albmarine-service-list,
+.albmarine-training-page,
+.albmarine-about-page,
+.albmarine-contact-page {
+  padding-block: clamp(12px, 2vw, 24px) clamp(20px, 4vw, 40px);
+  color: var(--albmarine-blue);
+}
+
+.albmarine-service-section {
+  scroll-margin-top: 120px;
+}
+
+.albmarine-service-section + .albmarine-service-section,
+.albmarine-training-courses {
+  margin-top: clamp(24px, 4vw, 42px);
+}
+
+.albmarine-public-image {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgb(0 0 0 / 40%);
+}
+
+.albmarine-service-image {
+  height: clamp(200px, 27vw, 300px);
+}
+
+.albmarine-training-image {
+  height: 200px;
+}
+
+.albmarine-service-text,
+.albmarine-training-description {
+  margin: 0;
+  font-size: 1rem;
+  white-space: pre-line;
+}
+
+.albmarine-service-text {
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.albmarine-service-text-right {
+  text-align: right;
+}
+
+.albmarine-training-description {
+  color: var(--albmarine-blue);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.albmarine-training-title {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.albmarine-about-image {
+  max-width: 960px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.albmarine-about-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: clamp(20px, 4vw, 48px);
+  max-width: 960px;
+  margin: clamp(22px, 4vw, 36px) auto 0;
+}
+
+.albmarine-about-details h2 {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.albmarine-about-details p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.albmarine-about-details p + p {
+  margin-top: 12px;
+}
+
+.albmarine-contact-map {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: clamp(240px, 40vw, 340px);
+  border: 0;
+  border-radius: 5px;
+}
+
+.albmarine-contact-map-link {
+  margin: 10px 0 0;
+  text-align: center;
+}
+
+.albmarine-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 920px;
+  margin: clamp(24px, 4vw, 40px) auto 0;
+  gap: clamp(24px, 6vw, 64px);
+}
+
+.albmarine-contact-grid h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.25rem, 2.3vw, 1.5rem);
+  text-align: center;
+}
+
+.albmarine-contact-info {
+  text-align: center;
+}
+
+.albmarine-contact-info ul {
+  padding: 0;
+  margin: 20px 0 0;
+  list-style: none;
+}
+
+.albmarine-contact-info li + li {
+  margin-top: 10px;
+}
+
+.albmarine-contact-info li > :is(a, span),
+.albmarine-contact-support a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.albmarine-contact-support {
+  max-width: 320px;
+  margin: 24px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid #dce5ee;
+}
+
+.albmarine-contact-support h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.albmarine-contact-page a {
+  color: var(--albmarine-blue);
+}
+
+.albmarine-contact-page a:hover {
+  text-decoration: underline;
+}
+
+.albmarine-contact-page .ant-form-item-label > label,
+.albmarine-contact-page .ant-input {
+  color: var(--albmarine-blue);
+}
+
+.albmarine-contact-page .ant-input:is(:hover, :focus-visible) {
+  border-color: var(--albmarine-blue);
+}
+
+.albmarine-contact-page .ant-btn-primary.albmarine-contact-submit {
+  background: var(--albmarine-blue);
+  color: #fff;
+  border-color: var(--albmarine-blue);
+  border-radius: 5px;
+}
+
+.albmarine-contact-page .ant-btn-primary.albmarine-contact-submit:not(:disabled):is(:hover, :active) {
+  background: #fff;
+  color: var(--albmarine-blue);
+  border-color: var(--albmarine-blue);
+}
+
+@media (max-width: 767px) {
+  .albmarine-about-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .albmarine-contact-grid {
+    grid-template-columns: minmax(0, 460px);
+    justify-content: center;
+  }
+}
+
+@media (max-width: 575px) {
+  .image-text {
+    left: 4%;
+    max-width: 150px;
+    padding-inline: 0;
+  }
+
+  .albmarine-service-section {
+    scroll-margin-top: 75px;
+  }
+
+  .albmarine-service-text,
+  .albmarine-training-description {
+    text-align: center;
+  }
 }

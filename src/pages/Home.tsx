@@ -16,25 +16,28 @@ export function Home () {
     return (
         <div>
         <Row className="image-wrapper">
-            <img src='./mainwp.jpg' style={{width: '100%', height: 'auto'}}/>
+            <img src='./mainwp.png' style={{width: '100%', height: 'auto'}}/>
             <div className="image-text">Leader in maritime services and trainings in Albania</div>
         </Row>
-        <Row justify='center' style={{fontSize:'16px', backgroundColor:'#003B6F', color:'#fff', textAlign: 'center', width: '100%', marginBottom:'20px', paddingTop:'20px', paddingBottom:'20px', fontWeight:'bold' }}>
-        Providing full agency, husbandry and protective agency services in all Albanian ports means your can always have an ALBMARINE ships agent taking care of your interests
+        <Row justify="center" className="albmarine-home-intro">
+            <div className="albmarine-public-content">
+                Providing full agency, husbandry and protective agency services in all Albanian ports means you can always have an ALBMARINE ships agent taking care of your interests
+            </div>
         </Row>
         <Row justify='center' style={{fontSize:'30px' , backgroundColor:'#fff',color:'#003B6F', width: '100%', marginTop: '20px', marginBottom:'20px', paddingTop:'20px', paddingBottom:'20px', fontWeight:'bold' }}>
         Our Services
         </Row>
-        <Row gutter={[24,32]} style={{marginBottom:'50px',  padding: '0 20px'}} >
+        <section className="albmarine-public-content">
+        <Row justify="center" gutter={[24, 32]} style={{ marginBottom: 50 }}>
         {services.map(service=>(
-             <Col lg={8} md={12} sm={12}>
+             <Col key={service.index} xs={24} sm={12} lg={8}>
              <div onClick={() => scrollToService(service.index)}>
                <Card
                  hoverable
                  style={{
                    width: '100%',
                    borderRadius: '10px',
-                   height: '480px',
+                   height: '490px',
                    backgroundColor: '#003B6F',
                    border:'none'
                  }}
@@ -56,6 +59,7 @@ export function Home () {
            </Col>
         ))}
         </Row>
+        </section>
         </div>
     )
 }
